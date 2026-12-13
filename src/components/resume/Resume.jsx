@@ -21,7 +21,7 @@ const Resume = () => {
                     selectedTabPanelClassName={"is-active"}
                 >
                     <TabList className="tab__list">
-                        {WorkExperience.map((experience, index) => {
+                        {WorkExperience.map((experience) => {
                             const { id, company } = experience;
                             return (
                                 <Tab className="tab" key={`company-${id}`}>
