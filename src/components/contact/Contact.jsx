@@ -53,9 +53,10 @@ const Contact = (props) => {
 
             <div className="contact__container grid">
                 <div className="contact__info">
-                    <h3 className="contact__title">Let's talk about everything!</h3>
+                    <h3 className="contact__title">이재화에게 연락하기</h3>
                     <p className="contact__details">
-                        Don't like forms? Send me an email. 👋
+                        이메일로 연락하셔도 좋습니다.<br />
+                        <a href="mailto:leejh3810@gmail.com">leejh3810@gmail.com</a>
                     </p>
                 </div>
 

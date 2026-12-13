@@ -1,16 +1,11 @@
 import React, { useState } from "react";
 import "./Sidebar.css";
-import Logo from "../../assets/logo.svg";
-import LightLogo from "../../assets/light-logo.svg";
 
 import {
     RiHome2Line,
     RiUser3Line,
     RiBriefcase2Line,
-    RiStackLine,
-    RiDraftLine,
     RiChat3Line,
-    RiFileList3Line,
     RiMoonLine,
     RiSunLine,
     RiMenu2Line,
@@ -24,7 +19,7 @@ const Sidebar = (props) => {
         <>
             <aside className={toggle ? 'aside show-menu' : 'aside'}>
                 <a href="#home" className="nav__logo">
-                    <img src={props.theme === 'light' ? LightLogo : Logo} alt="logo" />
+                    <span aria-label="이재화 홈">이재화</span>
                 </a>
 
                 <nav className="nav">
@@ -43,26 +38,8 @@ const Sidebar = (props) => {
                             </li>
 
                             <li className="nav__item">
-                                <a href="#services" className="nav__link">
-                                    <RiFileList3Line />
-                                </a>
-                            </li>
-
-                            <li className="nav__item">
                                 <a href="#resume" className="nav__link">
                                     <RiBriefcase2Line />
-                                </a>
-                            </li>
-
-                            <li className="nav__item">
-                                <a href="#portfolio" className="nav__link">
-                                    <RiStackLine />
-                                </a>
-                            </li>
-
-                            <li className="nav__item">
-                                <a href="#blog" className="nav__link">
-                                    <RiDraftLine />
                                 </a>
                             </li>
 

@@ -1,87 +1,45 @@
 import React from 'react';
 import './About.css';
 import Image from '../../assets/avatar-2.svg';
-import Resume from '../../assets/resume.pdf';
 import AboutBox from './AboutBox';
 
-const About = () => {
-    const downloadResume = async () => {
-        window.open(Resume, '_blank');
-    }
+const skills = [
+    'Java', 'Kotlin', 'Python', 'JavaScript', 'TypeScript', 'React', 'Node.js',
+    'JSP/Servlet', 'Spring', 'Jex', 'jQuery', 'HTML/CSS', 'Struts2', 'JPA',
+    'AxBoot', 'Android', 'Dagger', 'Hilt', 'DataBinding', 'Coroutine', 'Appium',
+    'Oracle', 'MySQL', 'MSSQL', 'HIRDB', 'DB2', 'AWS', 'Azure', 'Jenkins',
+    'Git', 'GitHub', 'SVN', 'SourceTree', 'Silhouette', 'Sparrow', 'Jira',
+    'Confluence', 'Teams', 'Slack', 'Dooray', 'Flow', 'Redmine', 'ServiceNow',
+    'Salesforce', 'IntelliJ', 'Eclipse', 'Android Studio', 'VS Code',
+    'IBM WebSphere Studio', 'Embarcadero RAD Studio', 'Swing', 'Dia',
+];
 
-
-    return (
-        <section className="about container section" id="about">
-            <h2 className="section__title">About Me </h2>
-
-            <div className="about__container grid">
-                <img src={Image} alt="" className='about__img' />
-
-                <div className="about__data grid">
-                    <div className="about__info">
-                        <p className="about__description">
-                            Hello! I'm Greg, and I'm based in Johannesburg, South Africa. I studied at Varisty College Sandton, where I completed my diploma in Software Development.<br /><br />
-                            Fastforward to today, and I can honestly say it's been a beautiful journery and I hope to grow even further as Software Engineer. My current focus these days
-                            is on expanidng my portfolio by building more projects that I can add on here, as well as being a great team player at my current role.<br /><br />
-                            Here are a few technologies I’ve been working with recently:
-                        </p>
-                        <ul className="about__list">
-                            <li>JavaScript (ES6+)</li>
-                            <li>TypeScript</li>
-                            <li>React</li>
-                            <li>Node.js</li>
-                            <li>Postgres SQL</li>
-                            <li>NestJS</li>
-                        </ul>
-                        <button className="btn" onClick={downloadResume}>Donwload CV</button>
-                    </div>
-
-                    {/* <div className="about__skills grid">
-                        <div className="skills__data">
-                            <div className="skills__titles">
-                                <h3 className="skills__name">Development</h3>
-                                <span className="skills__number">90%</span>
-                            </div>
-
-                            <div className="skills__bar">
-                                <span className="skills__percentage development">
-
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="skills__data">
-                            <div className="skills__titles">
-                                <h3 className="skills__name">UI/UX Design</h3>
-                                <span className="skills__number">80%</span>
-                            </div>
-
-                            <div className="skills__bar">
-                                <span className="skills__percentage ui__design">
-
-                                </span>
-                            </div>
-                        </div>
-
-                        <div className="skills__data">
-                            <div className="skills__titles">
-                                <h3 className="skills__name">Photography</h3>
-                                <span className="skills__number">60%</span>
-                            </div>
-
-                            <div className="skills__bar">
-                                <span className="skills__percentage photography">
-
-                                </span>
-                            </div>
-                        </div>
-                    </div> */}
+const About = () => (
+    <section className="about container section" id="about">
+        <h2 className="section__title">소개</h2>
+        <div className="about__container grid">
+            <img src={Image} alt="이재화 프로필 일러스트" className="about__img" />
+            <div className="about__data grid">
+                <div className="about__info">
+                    <p className="about__description">
+                        안녕하세요. 웹·앱 개발과 프로젝트 관리 경험을 가진 이재화입니다. 일본에서 약 6년 9개월간 금융, 보험, 연금, 전력, 통신, 유통 분야의 시스템 개발과 운영을 경험했고, 이후 국내 유통 및 금융 프로젝트에서 개발, 아키텍처, PMO 역할을 맡았습니다. 현재는 아이엠뱅크에서 스마트뱅킹·인터넷뱅킹 시스템 운영과 마이데이터 및 신규 서비스 개발을 담당하고 있습니다.
+                    </p>
+                    <h3 className="skills__name">기술 스택</h3>
+                    <ul className="about__list">
+                        {skills.map((skill) => <li key={skill}>{skill}</li>)}
+                    </ul>
+                    <h3 className="skills__name">학력</h3>
+                    <p className="about__description">영남이공대학교 컴퓨터계열 시스템프로그래밍 전공 · 2011–2016<br />대구도원고등학교 인문계열 · 2008–2011</p>
+                    <h3 className="skills__name">관심사</h3>
+                    <p className="about__description">게임, 영화, 드라이브, 당구, 클레이 사격</p>
+                    <a className="btn" href={`${process.env.PUBLIC_URL}/세부_경력기술서_이재화.pdf`} download>
+                        경력기술서 다운로드
+                    </a>
                 </div>
             </div>
+        </div>
+        <AboutBox />
+    </section>
+);
 
-            <AboutBox />
-        </section>
-    )
-}
-
-export default About
+export default About;
